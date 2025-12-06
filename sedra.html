@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>السيرة الذاتية الاحترافية - سدرة دهمان</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&family=Almarai:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== متغيرات التصميم ===== */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #f8f9fa;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --border-color: #e1e5e9;
+            --shadow-color: rgba(0, 0, 0, 0.08);
+            --gradient-primary: linear-gradient(135deg, #2c3e50 0%, #4a6491 100%);
+            --gradient-accent: linear-gradient(135deg, #3498db 0%, #2ecc71 100%);
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --border-radius: 12px;
+            --box-shadow: 0 10px 30px var(--shadow-color);
+            --box-shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        /* ===== الأساسيات ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', 'Almarai', sans-serif;
+            line-height: 1.8;
+            color: var(--text-color);
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ed 100%);
+            min-height: 100vh;
+            direction: rtl;
+            padding: 20px;
+        }
+
+        /* ===== تحسينات الطباعة ===== */
+        @media print {
+            body {
+                background: white !important;
+                padding: 0 !important;
+            }
+            
+            .no-print {
+                display: none !important;
+            }
+            
+            .page {
+                margin: 0 !important;
+                padding: 15mm !important;
+                box-shadow: none !important;
+                border: none !important;
+            }
+        }
+
+        /* ===== الحاوية الرئيسية ===== */
+        .resume-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            perspective: 1000px;
+        }
+
+        /* ===== أزرار التحكم ===== */
+        .control-panel {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+        }
+
+        .control-btn {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(44, 62, 80, 0.2);
+        }
+
+        .control-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(44, 62, 80, 0.3);
+        }
+
+        .control-btn i {
+            font-size: 16px;
+        }
+
+        /* ===== الصفحات ===== */
+        .page {
+            background: white;
+            width: 210mm;
+            min-height: 297mm;
+            margin: 30px auto;
+            padding: 35mm;
+            border-radius: 20px;
+            box-shadow: var(--box-shadow);
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .page:hover {
+            box-shadow: var(--box-shadow-hover);
+        }
+
+        .page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-accent);
+        }/* ===== العناوين ===== */
+        .main-title {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 40px;
+            color: var(--primary-color);
+            padding-bottom: 15px;
+            position: relative;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .main-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 150px;
+            height: 4px;
+            background: var(--gradient-accent);
+            border-radius: 2px;
+        }
+
+        h2 {
+            font-size: 28px;
+            color: var(--primary-color);
+            margin: 35px 0 20px 0;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border-color);
+            position: relative;
+            font-weight: 600;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            right: 0;
+            width: 100px;
+            height: 2px;
+            background: var(--secondary-color);
+        }
+
+        h3 {
+            font-size: 20px;
+            color: var(--dark-color);
+            margin: 25px 0 15px 0;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h3 i {
+            color: var(--secondary-color);
+            font-size: 18px;
+        }
+
+        /* ===== الأقسام ===== */
+        .section {
+            margin-bottom: 35px;
+            position: relative;
+        }
+
+        .section-content {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* ===== العناصر ===== */
+        .edu-item, .job-item {
+            background: var(--light-color);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            border-right: 4px solid var(--secondary-color);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .edu-item:hover, .job-item:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .edu-item::before, .job-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(52, 152, 219, 0.05));
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .edu-item:hover::before, .job-item:hover::before {
+            opacity: 1;
+        }
+
+        /* ===== الفواصل ===== */
+        .divider {
+            height: 1px;
+            background: linear-gradient(to left, transparent, var(--border-color), transparent);
+            margin: 30px 0;
+            border: none;
+        }
+
+        /* ===== النصوص ===== */
+        p {
+            margin-bottom: 12px;
+            font-size: 16px;
+            line-height: 1.7;
+            color: #555;
+        }
+
+        .highlight {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        /* ===== القوائم ===== */
+        ul {
+            margin-right: 25px;
+            margin-bottom: 25px;
+        }
+
+        li {
+            margin-bottom: 12px;
+            font-size: 16px;
+            line-height: 1.7;
+            padding-right: 30px;
+            position: relative;
+            list-style: none;
+        }
+
+        li::before {
+            content: '•';
+            position: absolute;
+            right: 0;
+            color: var(--secondary-color);
+            font-size: 24px;
+            line-height: 1;
+        }
+
+        /* ===== التاريخ ===== */.date {
+            display: inline-block;
+            background: var(--gradient-accent);
+            color: white;
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 10px rgba(52, 152, 219, 0.2);
+        }
+
+        /* ===== الشهادات ===== */
+        .cert-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 500;
+            margin: 10px 0;
+            box-shadow: 0 4px 12px rgba(46, 204, 113, 0.3);
+        }
+
+        /* ===== مهارات البرامج ===== */
+        .software-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .software-badge {
+            background: var(--light-color);
+            border: 1px solid var(--border-color);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .software-badge:hover {
+            background: var(--secondary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* ===== صفحة النهاية ===== */
+        .end-section {
+            text-align: center;
+            margin-top: 80px;
+            padding: 40px;
+            position: relative;
+        }
+
+        .end-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 3px;
+            background: var(--gradient-accent);
+        }
+
+        .end-text {
+            font-size: 18px;
+            color: var(--primary-color);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .update-date {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+
+        /* ===== الأنيميشن ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* ===== التجاوب ===== */
+        @media screen and (max-width: 1200px) {
+            .page {
+                width: 90%;
+                padding: 30px;
+                margin: 20px auto;
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .page {
+                width: 100%;
+                padding: 25px;
+                margin: 10px auto;
+                border-radius: 15px;
+            }
+            
+            .main-title {
+                font-size: 32px;
+            }
+            
+            h2 {
+                font-size: 24px;
+            }
+            
+            h3 {
+                font-size: 18px;
+            }
+            
+            .control-panel {
+                top: 10px;
+                left: 10px;
+                flex-direction: column;
+            }
+            
+            .control-btn {
+                padding: 10px 20px;
+                font-size: 13px;
+            }
+        }
+
+        /* ===== تأثيرات خاصة ===== */
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }@keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(52, 152, 219, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(52, 152, 219, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(52, 152, 219, 0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- لوحة التحكم -->
+    <div class="control-panel no-print">
+        <button class="control-btn" onclick="window.print()">
+            <i class="fas fa-print"></i> طباعة السيرة الذاتية
+        </button>
+        <button class="control-btn" onclick="downloadPDF()">
+            <i class="fas fa-download"></i> تحميل كـ PDF
+        </button>
+        <button class="control-btn" onclick="toggleTheme()">
+            <i class="fas fa-moon"></i> تغيير الثيم
+        </button>
+    </div>
+
+    <!-- الصفحة الأولى -->
+    <div class="resume-container">
+        <div class="page floating">
+            <h1 class="main-title">سدرة دهمان</h1>
+            
+            <!-- المؤهل العلمي -->
+            <div class="section">
+                <h2><i class="fas fa-graduation-cap"></i> المؤهل العلمي</h2>
+                <div class="section-content">
+                    <div class="edu-item">
+                        <h3>بكالوريوس هندسة تقانات حيوية | جامعة حلب</h3>
+                        <div class="date">سنة النخرج: 2025</div>
+                        <p><span class="highlight">مشروع النخرج:</span> الحمض النووي بين النجوم. التعديلات الجينية لبشير يتنفسون على المريخ .</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <!-- الخبرات العملية -->
+            <div class="section">
+                <h2><i class="fas fa-briefcase"></i> الخبرات العملية</h2>
+                <div class="section-content">
+                    <div class="cert-badge">
+                        <i class="fas fa-certificate"></i> حاصلة على شهادة ممارسات التصنيع الجيدة (GMP)
+                    </div>
+                    
+                    <div class="job-item">
+                        <h3>متدربة مخبرية | مخبر مشهد الحسين</h3>
+                        <p>صالحه منذ سنتين (تحتاج لتدريب تحديثي لممارسة المهنة)، دورة تدريبية عملية في مجال النقانات الحيوية والمخابر.</p>
+                    </div>
+                    
+                    <div class="job-item">
+                        <h3>مدرسة طلاب بكالوريا | مادة اللغة العربية (2023 – 2019)</h3>
+                        <div class="date">2019 - 2023</div>
+                        <p>خبرة في طرق التدريس الصحيحة.</p>
+                        <p>خبرة في تصحيح أوراق مادة اللغة العربية وفق السلم الوزاري.</p>
+                    </div>
+                    
+                    <div class="job-item">
+                        <h3>أخصائية إدارة محتوى رقمي | شركة زيرو ميديا</h3>
+                        <p>إدارة صفحات وقنوات على وسائل التواصل الاجتماعي</p>
+                        <p>إعداد ونشر محتوى تفاعلي</p>
+                        <p>منابعة التفاعل مع الجمهور وتحليل النتائج</p>
+                    </div>
+                    
+                    <div class="job-item">
+                        <h3>أخصائية إدارة محتوى رقمي | شركة Boostly Network</h3>
+                        <p>تسويق العرض الإعلانية وتحليل أداء الحملات.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- المهارات -->
+            <div class="section">
+                <h2><i class="fas fa-cogs"></i> المهارات</h2>
+                <div class="section-content">
+                    <ul>
+                        <li>مستوى جيد في اللغة الإنجليزية</li>
+                        <li>إدارة الحملات التسويقية عبر وسائل التواصل الاجتماعي وزيادة المبيعات وبناء هوية العلامة التجارية</li>
+                    </ul><div class="software-skills">
+                        <span class="software-badge">Word</span>
+                        <span class="software-badge">Excel</span>
+                        <span class="software-badge">PowerPoint</span>
+                        <span class="software-badge">SPSS</span>
+                    </div>
+                    
+                    <ul>
+                        <li>معرفة علمية بأساسيات العمل المخبري في مجال الهندسة الحيوية.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- الصفحة الثانية -->
+        <div class="page floating">
+        
+            
+            <!-- المهارات الشخصية -->
+            <div class="section">
+                <h2><i class="fas fa-user-tie"></i> المهارات الشخصية</h2>
+                <div class="section-content">
+                    <ul>
+                        <li>سريعة التعلم وقابلة للتكيف ودافعة ذاتياً.</li>
+                        <li>مهارات تواصل ممتازة وقدرة على بناء علاقات.</li>
+                        <li>إبداعية في حل المشكلات وتطوير الأفكار.</li>
+                        <li>قدرة جيدة على العمل الجماعي والالتزام بالمواعيد.</li>
+                        <li>القدرة على نشر الطاقة الإيجابية والابتسامة.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- نهاية السيرة الذاتية -->
+            <div class="end-section">
+                <p class="end-text">--- نهاية السيرة الذاتية ---</p>
+                <p class="update-date">تاريخ التحديث: 2025</p>
+                <div style="margin-top: 40px; font-size: 14px; color: #95a5a6;">
+                    <p>تم تصميم هذه السيرة الذاتية بشكل احترافي لعرض الخبرات والمهارات</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- الجافاسكريبت -->
+    <script>
+        // تأثيرات عند التحميل
+        window.addEventListener('load', function() {
+            // إضافة تأثيرات للعناصر
+            const sections = document.querySelectorAll('.section-content');
+            sections.forEach((section, index) => {
+                section.style.animationDelay = ${index * 0.1}s;
+            });
+            
+            // رسالة ترحيب
+            console.log('🚀 السيرة الذاتية الاحترافية لـ سترة دهمان جاهزة!');
+        });
+
+        // وظيفة تحميل PDF (وظيفة وهمية للتوضيح)
+        function downloadPDF() {
+            alert('لتحميل السيرة الذاتية كملف PDF، استخدم زر الطباعة ثم اختر "Save as PDF"');
+            // في التطبيق الحقيقي، يمكن استخدام مكتبة مثل jsPDF
+        }
+
+        // وظيفة تغيير الثيم
+        let darkMode = false;
+        function toggleTheme() {
+            darkMode = !darkMode;
+            const body = document.body;
+            const pages = document.querySelectorAll('.page');
+            
+            if (darkMode) {
+                body.style.background = 'linear-gradient(135deg, #2c3e50 0%, #34495e 100%)';
+                body.style.color = '#ecf0f1';
+                pages.forEach(page => {
+                    page.style.background = '#34495e';
+                    page.style.color = '#ecf0f1';
+                    page.style.borderColor = '#2c3e50';
+                });
+            } else {
+                body.style.background = 'linear-gradient(135deg, #f5f7fa 0%, #e4e8ed 100%)';
+                body.style.color = '#333';
+                pages.forEach(page => {
+                    page.style.background = 'white';
+                    page.style.color = '#333';
+                    page.style.borderColor = '#e1e5e9';
+                });
+            }
+        }
+
+        // تحسين الطباعة
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'p') {
+                e.preventDefault();
+                alert('جاري تحضير السيرة الذاتية للطباعة...');
+                setTimeout(() => window.print(), 500);
+            }
+        });// تأثيرات عند التمرير
+        let lastScrollTop = 0;
+        window.addEventListener('scroll', function() {
+            const st = window.pageYOffset || document.documentElement.scrollTop;
+            const pages = document.querySelectorAll('.page');
+            
+            pages.forEach(page => {
+                if (st > lastScrollTop) {
+                    // التمرير لأسفل
+                    page.style.transform = rotateX(${Math.min(st * 0.01, 5)}deg);
+                } else {
+                    // التمرير لأعلى
+                    page.style.transform = rotateX(${Math.min(-st * 0.01, -5)}deg);
+                }
+            });
+            
+            lastScrollTop = st <= 0 ? 0 : st;
+        }, false);
+
+        // منع مغادرة الصفحة مع رسالة محسنة
+        window.addEventListener('beforeunload', function(e) {
+            e.preventDefault();
+            e.returnValue = 'هل أنت متأكد من رغبتك في مغادرة صفحة السيرة الذاتية؟';
+        });
+    </script>
+</body>
+</html>
